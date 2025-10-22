@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>PyLearn - Aprenda Python de forma interativa</title>
+    
+    <script src="https://accounts.google.com/gsi/client" async></script>
+
+    <style>
+        /* Reset básico e definição de fonte */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 1. Header (Cabeçalho) */
+        header {
+            background-color: #ffffff;
+            border-bottom: 2px solid #e0e0e0;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between; /* Alinha logo à esquerda e nav/login à direita */
+            align-items: center;
+            flex-wrap: wrap; /* Permite que os itens quebrem a linha em telas pequenas */
+        }
+
+        header .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #005f73;
+            text-decoration: none;
+        }
+
+        header nav ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+        }
+
+        header nav li {
+            margin-left: 20px;
+        }
+
+        header nav a {
+            text-decoration: none;
+            color: #005f73;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        header nav a:hover {
+            color: #0a9396;
+        }
+
+        /* 2. Conteúdo Principal (Main) */
+        main {
+            padding-top: 30px;
+        }
+
+        section {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: #005f73;
+            border-bottom: 2px solid #94d2bd;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* 3. Seção de Cursos */
+        .cursos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 colunas no desktop */
+            gap: 20px;
+        }
+
+        .curso-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .curso-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .curso-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .curso-card-content {
+            padding: 15px;
+        }
+
+        .curso-card-content h3 {
+            margin-top: 0;
+            color: #0a9396;
+        }
+
+        /* 4. Seção de Quiz */
+        .cta-button {
+            display: inline-block;
+            background-color: #ee9b00;
+            color: #ffffff;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #ca6702;
+        }
+
+        /* 5. Seção de Ranking */
+        .ranking-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .ranking-list li {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 1.1em;
+        }
+
+        .ranking-list li:last-child {
+            border-bottom: none;
+        }
+
+        .ranking-list .rank {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #005f73;
+            margin-right: 15px;
+            width: 30px;
+        }
+
+        .ranking-list .score {
+            margin-left: auto;
+            font-weight: bold;
+            color: #ee9b00;
+        }
+        
+        /* 6. Footer (Rodapé) */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: #f4f7f6;
+            margin-top: 30px;
+        }
+        
+        /* 7. RESPONSIVIDADE (Visualização no Celular) */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column; /* Empilha o logo e a navegação */
+                align-items: flex-start;
+            }
+
+            header nav {
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            header nav ul {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            header nav li {
+                margin: 5px 0;
+                text-align: center;
+                background-color: #f0f0f0;
+                padding: 10px;
+                border-radius: 5px;
+            }
+
+            /* Coloca os botões do Google em uma nova linha e centralizados */
+            #login-container {
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            /* Seção de Cursos vira coluna única */
+            .cursos-grid {
+                grid-template-columns: 1fr; /* 1 coluna no celular */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo">PyLearn</a>
+
+        <nav>
+            <ul>
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="#quizzes">Quizzes</a></li>
+                <li><a href="#ranking">Ranking</a></li>
+            </ul>
+        </nav>
+
+        <div id="login-container">
+            <div id="g_id_onload"
+                 data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+                 data-callback="handleCredentialResponse">
+            </div>
+            
+            <div class="g_id_signin"
+                 data-type="standard"
+                 data-shape="rectangular"
+                 data-theme="outline"
+                 data-text="sign_in_with"
+                 data-size="large"
+                 data-logo_alignment="left">
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="hero">
+            <h2>Bem-vindo ao PyLearn!</h2>
+            <p>Sua jornada para se tornar um mestre em Python começa aqui. Aprenda com lições práticas, teste seus conhecimentos com quizzes e compita com outros alunos!</p>
+        </section>
+
+        <section id="cursos">
+            <h2>Nossos Cursos de Python</h2>
+            <div class="cursos-grid">
+                
+                <article class="curso-card">
+                    <img src="https://via.placeholder.com/400x150.png?text=Python+B%C3%A1sico" alt="Banner do curso de Python Básico">
+                    <div class="curso-card-content">
+                        <h3>Python Básico</h3>
+                        <p>Comece do zero e aprenda os fundamentos da linguagem, como variáveis, loops e funções.</p>
+                        <a href="/cursos/python-basico" class="cta-button" style="background-color: #0a9396;">Começar</a>
+                    </div>
+                </article>
+
+                <article class="curso-card">
+                    <img src="https://via.placeholder.com/400x150.png?text=Estrutura+de+Dados" alt="Banner do curso de Estrutura de Dados">
+                    <div class="curso-card-content">
+                        <h3>Estrutura de Dados</h3>
+                        <p>Aprenda sobre listas, dicionários, tuplas e como usá-los para organizar dados de forma eficiente.</p>
+                        <a href="/cursos/estrutura-dados" class="cta-button" style="background-color: #0a9396;">Começar</a>
+                    </div>
+                </article>
+                
+                <article class="curso-card">
+                    <img src="https://via.placeholder.com/400x150.png?text=Python+Avan%C3%A7ado" alt="Banner do curso de Python Avançado">
+                    <div class="curso-card-content">
+                        <h3>Tópicos Avançados</h3>
+                        <p>Explore conceitos como orientação a objetos, decoradores e geradores.</p>
+                        <a href="/cursos/avancado" class="cta-button" style="background-color: #0a9396;">Começar</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="quizzes">
+            <h2>Teste seu Conhecimento</h2>
+            <p>Nossos quizzes interativos ajudam a solidificar o que você aprendeu. Complete os desafios e ganhe pontos para o ranking!</p>
+            <a href="/quiz/start" class="cta-button">Iniciar Quiz Rápido!</a>
+        </section>
+
+        <section id="ranking">
+            <h2>Ranking de Alunos</h2>
+            <p>Veja como você se compara aos outros programadores na plataforma.</p>
+            
+            <ol class="ranking-list">
+                <li>
+                    <span class="rank">1.</span>
+                    <span class="name">Maria Silva</span>
+                    <span class="score">1250 PTS</span>
+                </li>
+                <li>
+                    <span class="rank">2.</span>
+                    <span class="name">João Pereira</span>
+                    <span class="score">1100 PTS</span>
+                </li>
+                <li>
+                    <span class="rank">3.</span>
+                    <span class="name">Ana Costa</span>
+                    <span class="score">980 PTS</span>
+                </li>
+                <li>
+                    <span class="rank">4.</span>
+                    <span class="name">Você</span>
+                    <span class="score">850 PTS</span>
+                </li>
+            </ol>
+            <a href="/ranking-completo" style="color: #005f73; font-weight: bold; margin-top: 15px; display: inline-block;">Ver Ranking Completo</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 PyLearn. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        function handleCredentialResponse(response) {
+            console.log("Token JWT recebido:");
+            console.log(response.credential);
+
+            // AQUI VOCÊ DEVE:
+            // 1. Enviar o 'response.credential' (que é um token JWT) para o seu backend.
+            // 2. Seu backend deve verificar a autenticidade do token com os servidores do Google.
+            // 3. Se o token for válido, seu backend cria uma conta de usuário (ou busca uma existente)
+            //    e retorna um token de sessão para sua aplicação web.
+            // 4. Com o token de sessão, o JavaScript pode recarregar a página
+            //    ou esconder o botão de login e mostrar o perfil do usuário.
+
+            // Exemplo simples de feedback para o usuário:
+            alert("Login realizado com sucesso! (Verifique o console para ver o token)");
+            // Esconde o botão de login após o sucesso
+            document.getElementById('login-container').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
